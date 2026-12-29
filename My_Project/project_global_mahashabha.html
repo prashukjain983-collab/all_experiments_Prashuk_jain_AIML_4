@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Mahasabha</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: lightpink;
+    --title: navy;
+    --welcome: brown;
+    --window: white;
+    --yellow: lightyellow;
+    --blue: lightblue;
+    --text: black;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page: #3b1f28;
+      --title: #aec2ff;
+      --welcome: #f2b29c;
+      --window: #1c1c1c;
+      --yellow: #2e2c18;
+      --blue: #17303a;
+      --text: #f2f2f2;
+    }
+  }
+
+  body { margin: 0; font-family: Arial, sans-serif; text-align: center; background: var(--page); color: var(--text); }
+  h1 { margin: 0; padding-top: 10px; font-size: clamp(34px, 8vw, 70px); color: var(--title); }
+  h2 { margin: 5px 0; font-weight: normal; color: var(--welcome); }
+
+  .home { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 40px; padding: 20px; }
+  nav { display: flex; flex-direction: column; align-items: center; gap: 30px; }
+
+  .btn { display: inline-block; padding: 8px 18px; font: 20px Arial, sans-serif; text-decoration: none; border: 2px outset #ccc; cursor: pointer; }
+  .register { background: lightblue; color: blue; font-size: 30px; }
+  .achieve  { background: lightgreen; color: orange; }
+  .partners { background: lightyellow; color: red; }
+  .contact  { background: white; color: black; }
+  .about    { background: red; color: yellow; }
+
+  /* Each spot has its own photo file, kept in the same folder as this page */
+  .photo, .qr { display: block; object-fit: cover; }
+  .photo { width: min(800px, 90vw); aspect-ratio: 8 / 5; margin: 0 auto; }
+  .qr { width: 300px; max-width: 100%; aspect-ratio: 1; margin: 15px auto; object-fit: contain; }
+
+  /* Each "window" stays hidden until its link is clicked */
+  .window { display: none; position: fixed; inset: 0; overflow: auto; box-sizing: border-box; padding: 60px 20px 30px; background: var(--window); }
+  .window:target { display: block; }
+  .yellow { background: var(--yellow); }
+  .blue { background: var(--blue); }
+  .close { position: absolute; top: 15px; right: 20px; color: var(--text); }
+  .text { max-width: 750px; margin: 0 auto 20px; line-height: 1.6; }
+
+  input:not([type="radio"]) { display: block; width: 250px; margin: 5px auto 12px; padding: 6px; }
+  .plans { display: inline-block; text-align: left; font-size: 18px; line-height: 2; border: none; }
+</style>
+</head>
+<body>
+
+<h1>《Global Mahasabha》</h1>
+<h2>☆WELCOME☆</h2>
+
+<div class="home">
+  <nav>
+    <a class="btn register" href="#register">Register</a>
+    <a class="btn achieve" href="#achievements">Achievements</a>
+    <a class="btn partners" href="#partners">Our Partners</a>
+    <a class="btn contact" href="#contact">Contact Us</a>
+    <a class="btn about" href="#about">About Us</a>
+  </nav>
+  <img class="photo" src="https://imgs.search.brave.com/WUHqh3Q8w4A_q7Lvc7HzwfVm-iIho9GZ_kuK9r1nBaY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzAzLzUyLzI2LzIx/LzM2MF9GXzM1MjI2/MjExOF9uY08zTGdU/ZG9TSDZQamZQWUN2/SFNEOGQzWGZLeWdB/Yy5qcGc" alt="Home photo (home.jpg)">
+</div>
+
+<section id="register" class="window yellow">
+  <a class="close" href="#">✕ Close</a>
+  <h3>Select our plans:</h3>
+  <form id="planForm">
+    <fieldset class="plans">
+      <label><input type="radio" name="plan" value="One year plan ₹2000" required> One year plan ₹2000</label><br>
+      <label><input type="radio" name="plan" value="Six months plan ₹1100"> Six months plan ₹1100</label><br>
+      <label><input type="radio" name="plan" value="One month plan ₹250"> One month plan ₹250</label><br>
+      <label><input type="radio" name="plan" value="Lifetime plan ₹6000"> Lifetime plan ₹6000</label>
+    </fieldset><br>
+    <button class="btn register">Next</button>
+  </form>
+</section>
+
+<section id="details" class="window blue">
+  <a class="close" href="#">✕ Close</a>
+  <h3 id="chosen"></h3>
+  <form id="detailsForm">
+    <label>Name: <input type="text" id="name" required></label>
+    <label>Email: <input type="email" id="email" required></label>
+    <label>Password: <input type="password" required></label>
+    <img class="qr" src="https://imgs.search.brave.com/X--qTLCsgkqxeppQ7nNrGFdIwQQMke-dLn70ggaW2Fk/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90My5m/dGNkbi5uZXQvanBn/LzA2LzMxLzczLzk4/LzM2MF9GXzYzMTcz/OTgxMF93MDJFZjhX/ZjFrUmpTR1I0aThM/ZERmbGtGdWlLR0My/Ti5qcGc" alt="QR code (qr.png)">
+    <p id="message" role="status">Scan QR Code to send money</p>
+    <button class="btn achieve">Submit</button>
+  </form>
+</section>
+
+<section id="achievements" class="window">
+  <a class="close" href="#">✕ Close</a>
+  <div class="text">
+    <h3>Global Museum:</h3>
+    <p>In which our ancient texts, idols are lying everywhere in bad condition, to promote them and for the purpose of getting information about our archeology to the coming generation, we build a museum.</p>
+    <h3>Global Clinic:</h3>
+    <p>A clinic was opened at district level where checkup, lab, x ray machine, dialysis center was made which was completely free for society.</p>
+    <h3>Global Gurukul:</h3>
+    <p>Our own school, in which our children will be given education at nominal rates. Along with this, they will also be given the education of Sanskrit. In the coming 10 years, schemes worth crores of rupees will be started in collaboration with the government.</p>
+  </div>
+</section>
+
+<section id="partners" class="window yellow">
+  <a class="close" href="#">✕ Close</a>
+  <h3>Director: prashuk</h3>
+  <p>Our members are:</p>
+  <div id="members"></div>
+</section>
+
+<section id="contact" class="window">
+  <a class="close" href="#">✕ Close</a>
+  <p>You can contact us at <a href="mailto:prashuk83@gmail.com">prashuk83@gmail.com</a>. You can also call 1234567893.</p>
+</section>
+
+<section id="about" class="window">
+  <a class="close" href="#">✕ Close</a>
+  <div class="text">
+    <p>Today the existence of society seems to be weakening all over the world. Somewhere our areas are being encroached upon, and somewhere we are lagging behind financially and at some places we do not get any help from the government. Our youth are not able to take education without financial help, so educate Youth have problems of employment Society is surrounded by many problems. Global University Propagation of education should be done and it is easy to teach Manuscript to the coming generation, so the aim of the Global Mahasabha is to form a University in collaboration with the government, where the youth of the society can take education and the coming generations. Manuscripts should be promoted as well as old texts, scriptures will be a big task of its promotion.</p>
+    <h3>VISION</h3>
+    <p>Global Market: Unique step for the empowerment of women. A platform has been created on the lines of Amazon for women to sell their products which is completely free. Along with this, training will also be given to women through various seminars. Reflecting on this subject, in August 2024 prashuk jain established Global Mahasabha. The aim was clear: Empowering the society, tying the whole world in a garland, Strengthening every individual in the society, Protect religion and society. Therefore it is written in the theme song of the organization: Global Mahasabha will give a new identity to people on the world stage. Come, You too join the Global General Assembly and contribute towards building a strong society.</p>
+  </div>
+  <img class="photo" src="https://imgs.search.brave.com/dCG1zDFzMaA3TCz7BflPQLGXehYWtt9gKFmzsFqp2sk/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tYXJr/ZXRwbGFjZS5jYW52/YS5jb20vczJwaFUv/TUFFRmh6czJwaFUv/MS90bC9jYW52YS10/aGFuay15b3UtTUFF/Rmh6czJwaFUuanBn" alt="About Us photo (about.jpg)">
+</section>
+
+
+<script>
+  const get = id => document.getElementById(id);
+
+  get("planForm").onsubmit = e => {
+    e.preventDefault();
+    get("chosen").textContent = "You selected: " + new FormData(e.target).get("plan");
+    get("message").textContent = "Scan QR Code to send money";
+    location.hash = "details";
+  };
+
+  get("detailsForm").onsubmit = e => {
+    e.preventDefault();
+    const member = document.createElement("p");
+    member.textContent = "Name: " + get("name").value + ", Email: " + get("email").value;
+    get("members").append(member);
+    get("message").textContent = "Registration successful! Now you are our member. Congratulations!!!";
+    e.target.reset();
+  };
+</script>
+
+</body>
+</html>
