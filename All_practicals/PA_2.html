@@ -1,1 +1,160 @@
-<!-- create a e-commmerce product display webpage  box shadow,button hover ,radius,width,original,discount,margin,padding,-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple MacBook Air</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            border: 5px solid black;
+            background: #fcfffd;
+            color: #111;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .site-header {
+            background: #222;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .product-card {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 30px;
+            background: white;
+            border: 1px solid black;
+            border-radius: 8px;
+            padding: 20px;
+            width: 100%;
+        }
+        .product-image {
+            width: 45%;
+            height: 350px;
+            object-fit: contain;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .product-details {
+            width: 55%;
+        }
+        .product-title {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+        .product-description {
+            font-size: 17px;
+            color: #444;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .price-row {
+            margin-bottom: 25px;
+        }
+        .price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0b6b3a;
+            margin-right: 15px;
+        }
+        .old-price {
+            font-size: 18px;
+            color: #888;
+            text-decoration: line-through;
+        }
+        .add-cart {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: #0066ec;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+        .buy-now {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        .add-cart:hover {
+            background: #004bb5;
+        }
+        .buy-now:hover {
+            background: #218838;
+        }
+        @media (max-width: 700px) {
+            .product-card {
+                flex-direction: column;
+            }
+            .product-image {
+                width: 100%;
+                height: 250px;
+            }
+            .product-details {
+                width: 100%;
+            }
+            .product-title {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <h1>Apple Store</h1>
+    </header>
+    <main class="container">
+        <section class="product-card">
+            <img
+                class="product-image"
+                src="https://imgs.search.brave.com/OHKOOUFa1GcEXCzMzymVUbxsF88zxIBZTMUOktvYIus/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL0kv/NjFkMjV6NlUydUwu/anBn"
+                alt="Apple MacBook Air"
+            >
+            <div class="product-details">
+                <h2 class="product-title">
+                    Apple MacBook Air
+                </h2>
+                <p class="product-description">
+                    Lightweight and powerful laptop.
+                    Perfect for work and play.
+                </p>
+                <div class="price-row">
+                    <span class="price">
+                        ₹2,50,000
+                    </span>
+                    <span class="old-price">
+                        ₹3,99,999
+                    </span>
+                </div>
+                <button class="add-cart">
+                    Add to Cart
+                </button>
+                <button class="buy-now">
+                    Buy Now
+                </button>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
